@@ -1,0 +1,4 @@
+Flask==3.0.3
+python-docx==1.1.2
+snscrape==0.7.0.20230622
+pytest==8.3.2
