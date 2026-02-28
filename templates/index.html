@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>账号内容抓取与 Word 导出</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>账号内容抓取与 Word 导出</h1>
+      <p class="hint">输入账号和时间范围，系统会抓取内容并生成可下载的 Word 文档。</p>
+
+      <form id="crawl-form">
+        <label>
+          账号（Twitter 用户名）
+          <input type="text" name="username" placeholder="例如：OpenAI" required />
+        </label>
+
+        <div class="row">
+          <label>
+            开始日期
+            <input type="date" name="start_date" required />
+          </label>
+          <label>
+            结束日期
+            <input type="date" name="end_date" required />
+          </label>
+        </div>
+
+        <label>
+          最大抓取条数
+          <input type="number" name="limit" min="1" max="1000" value="100" required />
+        </label>
+
+        <button type="submit">开始抓取并生成文档</button>
+      </form>
+
+      <section id="result" class="result hidden">
+        <p id="result-message"></p>
+        <a id="download-btn" class="download-btn" href="#">下载 Word 文档</a>
+      </section>
+    </main>
+
+    <script src="/static/main.js"></script>
+  </body>
+</html>
